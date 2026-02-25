@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STC – Circadian Transition System. Smart circadian alarm app for calm, natural wake-up transitions.">
+  <title>STC – Circadian Transition System</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="time">00:24</span>
+    <div class="status-icons">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+        <rect x="0" y="3" width="3" height="9" rx="1" fill="currentColor" opacity="0.4"/>
+        <rect x="4" y="2" width="3" height="10" rx="1" fill="currentColor" opacity="0.6"/>
+        <rect x="8" y="0" width="3" height="12" rx="1" fill="currentColor" opacity="0.8"/>
+        <rect x="12" y="0" width="3" height="12" rx="1" fill="currentColor"/>
+      </svg>
+      <svg width="16" height="12" viewBox="0 0 20 14" fill="none">
+        <path d="M1 4.5C4.5 1 15.5 1 19 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+        <path d="M3.5 7C6.5 4 13.5 4 16.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <path d="M6.5 9.5C7.8 8.2 12.2 8.2 13.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="10" cy="12" r="1.2" fill="currentColor"/>
+      </svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+        <rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity="0.5"/>
+        <rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor" opacity="0.9"/>
+        <path d="M23 4.5v3a1.5 1.5 0 000-3z" fill="currentColor" opacity="0.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============================
+       HOME SCREEN
+  ============================= -->
+  <div class="screen active" id="screen-home">
+
+    <div class="home-header">
+      <div class="home-greeting">
+        <div class="label">GOOD NIGHT</div>
+        <div class="name">Your alarm is set 🌙</div>
+      </div>
+      <div class="connection-badge">
+        <div class="connection-dot"></div>
+        Connected
+      </div>
+    </div>
+
+    <!-- HERO CIRCLE -->
+    <div class="hero-circle-container">
+      <div class="hero-glow"></div>
+      <svg class="hero-circle-svg" width="230" height="230" viewBox="0 0 230 230">
+        <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="10"/>
+        <circle cx="115" cy="115" r="100" fill="none" stroke="url(#glowGrad)" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="628" stroke-dashoffset="188" transform="rotate(-90 115 115)"
+          filter="url(#glow)"/>
+        <circle cx="115" cy="115" r="100" fill="none" stroke="url(#progressGrad)" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="628" stroke-dashoffset="188" transform="rotate(-90 115 115)"/>
+        <circle cx="115" cy="115" r="84" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <circle cx="115" cy="15" r="5" fill="#FFB700" transform="rotate(210 115 115)" filter="url(#dotGlow)"/>
+        <defs>
+          <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FF6801"/>
+            <stop offset="100%" stop-color="#FFB700"/>
+          </linearGradient>
+          <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FF6801" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#FFB700" stop-opacity="0.3"/>
+          </linearGradient>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="hero-circle-inner">
+        <div class="alarm-time">06:30</div>
+        <div class="alarm-label">Next alarm</div>
+        <div class="progress-text">▲ 70% complete</div>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-row">
+      <i data-lucide="clock" width="13" height="13" style="color:rgba(255,183,0,0.7)"></i>
+      <span id="countdown-text">— h — m to wake-up</span>
+    </div>
+
+    <!-- ACTIVE PROFILE CHIP -->
+    <div class="profile-chip">
+      <div class="profile-chip-icon">📚</div>
+      <div class="profile-chip-info">
+        <div class="chip-label">ACTIVE PROFILE</div>
+        <div class="chip-name">Class</div>
+      </div>
+      <div class="profile-chip-arrow"><i data-lucide="chevron-right" width="16" height="16"></i></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">TRANSITION</div>
+        <div class="stat-value">20<span class="stat-unit">min</span></div>
+        <div class="stat-sub">↑ Gradual light</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">CONSISTENCY</div>
+        <div class="stat-value">87<span class="stat-unit">%</span></div>
+        <div class="stat-sub">This week</div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="home-actions">
+      <button class="btn-primary" onclick="goToScreen('edit')">
+        <i data-lucide="pencil" width="16" height="16" style="vertical-align:-2px;margin-right:6px;"></i>Edit Tomorrow
+      </button>
+    </div>
+
+    <!-- WAKE QUALITY CARD -->
+    <div class="scroll-content" style="padding-top:14px;">
+      <div class="glass-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--text-primary)">Wake Quality</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px">Last 7 days</div>
+          </div>
+          <div style="font-size:20px;font-weight:700;color:var(--yellow)">8.4</div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:50px;">
+          <div style="flex:1;background:linear-gradient(180deg,var(--orange),rgba(255,104,1,0.3));border-radius:3px 3px 2px 2px;height:60%"></div>
+          <div style="flex:1;background:linear-gradient(180deg,var(--yellow),rgba(255,183,0,0.3));border-radius:3px 3px 2px 2px;height:80%"></div>
+          <div style="flex:1;background:linear-gradient(180deg,var(--orange),rgba(255,104,1,0.3));border-radius:3px 3px 2px 2px;height:55%"></div>
+          <div style="flex:1;background:linear-gradient(180deg,var(--yellow),rgba(255,183,0,0.3));border-radius:3px 3px 2px 2px;height:90%"></div>
+          <div style="flex:1;background:linear-gradient(180deg,var(--yellow),rgba(255,183,0,0.3));border-radius:3px 3px 2px 2px;height:75%"></div>
+          <div style="flex:1;background:linear-gradient(180deg,var(--orange),rgba(255,104,1,0.3));border-radius:3px 3px 2px 2px;height:85%"></div>
+          <div style="flex:1;background:linear-gradient(180deg,#FFB700,rgba(255,183,0,0.5));border-radius:3px 3px 2px 2px;height:100%;box-shadow:0 0 10px rgba(255,183,0,0.4)"></div>
+        </div>
+      </div>
+      <!-- TRANSFER TO DEVICE -->
+      <div class="glass-card" style="display:flex;align-items:center;gap:14px;">
+        <div style="width:40px;height:40px;border-radius:11px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <i data-lucide="bluetooth" width="18" height="18" style="color:#60A5FA"></i>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:600;color:var(--text-primary)">Transfer to Device</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px">3 files ready · STC Alarm A1</div>
+        </div>
+        <button style="background:rgba(255,183,0,0.15);border:1px solid rgba(255,183,0,0.3);border-radius:10px;padding:8px 14px;color:var(--yellow);font-family:Inter,sans-serif;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;">Send</button>
+      </div>
+
+      <!-- TRANSFERRED SONGS (HOME) -->
+      <div class="glass-card" id="songs-card-home" style="margin-top:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div style="font-size:14px;font-weight:600;color:var(--text-primary);display:flex;align-items:center;gap:8px;">
+            <i data-lucide="library" width="16" height="16" style="color:var(--orange)"></i>
+            Recent Imports
+          </div>
+          <span id="songs-count-home" style="font-size:11px;color:var(--text-muted)"></span>
+        </div>
+        <div id="songs-list-home"></div>
+      </div>
+    </div>
+
+  </div><!-- /home -->
+
+
+  <!-- ============================
+       PROFILES SCREEN
+  ============================= -->
+  <div class="screen" id="screen-profiles">
+    <div class="page-header">
+      <h1>Profiles</h1>
+      <p>Your saved wake-up configurations</p>
+    </div>
+    <div class="scroll-content">
+
+      <!-- Profile: Class -->
+      <div class="profile-card active-profile" id="card-class" onclick="openProfile('class')">
+        <div class="profile-card-header">
+          <div class="profile-card-title">
+            <div class="profile-emoji">📚</div>
+            <div>
+              <div class="profile-name">Class</div>
+              <div class="profile-tagline">Weekdays</div>
+            </div>
+          </div>
+          <div class="profile-badge">ACTIVE</div>
+        </div>
+        <!-- Day schedule -->
+        <div class="day-schedule">
+          <div class="day-chip active">M</div>
+          <div class="day-chip active">T</div>
+          <div class="day-chip active">W</div>
+          <div class="day-chip active">Th</div>
+          <div class="day-chip active">F</div>
+          <div class="day-chip">Sa</div>
+          <div class="day-chip">Su</div>
+        </div>
+        <div class="profile-card-details">
+          <div class="detail-item">
+            <div class="detail-label">TIME</div>
+            <div class="detail-value">06:30</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">LIGHT</div>
+            <div class="detail-value">75%</div>
+            <div class="detail-bar"><div class="detail-bar-fill" style="width:75%"></div></div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">SOUND</div>
+            <div class="detail-value">Nature</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile: Day Off -->
+      <div class="profile-card" id="card-dayoff" onclick="openProfile('dayoff')">
+        <div class="profile-card-header">
+          <div class="profile-card-title">
+            <div class="profile-emoji">☀️</div>
+            <div>
+              <div class="profile-name">Day Off</div>
+              <div class="profile-tagline">Weekend</div>
+            </div>
+          </div>
+        </div>
+        <!-- Day schedule -->
+        <div class="day-schedule">
+          <div class="day-chip">M</div>
+          <div class="day-chip">T</div>
+          <div class="day-chip">W</div>
+          <div class="day-chip">Th</div>
+          <div class="day-chip">F</div>
+          <div class="day-chip active">Sa</div>
+          <div class="day-chip active">Su</div>
+        </div>
+        <div class="profile-card-details">
+          <div class="detail-item">
+            <div class="detail-label">TIME</div>
+            <div class="detail-value">09:00</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">LIGHT</div>
+            <div class="detail-value">45%</div>
+            <div class="detail-bar"><div class="detail-bar-fill" style="width:45%"></div></div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">SOUND</div>
+            <div class="detail-value">Rain</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile: Gym -->
+      <div class="profile-card" id="card-gym" onclick="openProfile('gym')">
+        <div class="profile-card-header">
+          <div class="profile-card-title">
+            <div class="profile-emoji">🏋️</div>
+            <div>
+              <div class="profile-name">Gym</div>
+              <div class="profile-tagline">Tue & Thu</div>
+            </div>
+          </div>
+        </div>
+        <!-- Day schedule -->
+        <div class="day-schedule">
+          <div class="day-chip">M</div>
+          <div class="day-chip active">T</div>
+          <div class="day-chip">W</div>
+          <div class="day-chip active">Th</div>
+          <div class="day-chip">F</div>
+          <div class="day-chip">Sa</div>
+          <div class="day-chip">Su</div>
+        </div>
+        <div class="profile-card-details">
+          <div class="detail-item">
+            <div class="detail-label">TIME</div>
+            <div class="detail-value">05:45</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">LIGHT</div>
+            <div class="detail-value">90%</div>
+            <div class="detail-bar"><div class="detail-bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">SOUND</div>
+            <div class="detail-value">Energy</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="fab" onclick="goToScreen('edit')">
+        <i data-lucide="plus" width="18" height="18"></i>
+        New Profile
+      </button>
+    </div>
+  </div><!-- /profiles -->
+
+
+  <!-- ============================
+       EDIT PROFILE SCREEN
+  ============================= -->
+  <div class="screen" id="screen-edit">
+    <div class="edit-header">
+      <button class="back-btn" onclick="goToScreen('profiles')">
+        <i data-lucide="chevron-left" width="20" height="20"></i>
+      </button>
+      <div class="edit-header-info">
+        <h2 id="edit-header-name">Edit Profile</h2>
+        <p id="edit-header-sub">📚 Class · Weekdays</p>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+
+      <!-- TIME PICKER -->
+      <div class="glass-card" style="margin-bottom:18px;">
+        <div style="font-size:12px;color:var(--text-muted);letter-spacing:0.5px;margin-bottom:10px">WAKE TIME</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+          <div id="edit-hour" style="font-size:52px;font-weight:700;color:var(--text-primary);letter-spacing:-2px;line-height:1">06</div>
+          <div style="font-size:36px;color:var(--orange);font-weight:300;padding-bottom:4px">:</div>
+          <div id="edit-min" style="font-size:52px;font-weight:700;color:var(--text-primary);letter-spacing:-2px;line-height:1">30</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button id="edit-am" style="flex:1;padding:10px;background:rgba(255,104,1,0.15);border:1px solid rgba(255,104,1,0.3);border-radius:10px;color:var(--orange);font-family:Inter,sans-serif;font-size:13px;font-weight:600;cursor:pointer;">AM</button>
+          <button id="edit-pm" style="flex:1;padding:10px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:10px;color:var(--text-muted);font-family:Inter,sans-serif;font-size:13px;cursor:pointer;">PM</button>
+        </div>
+      </div>
+
+      <!-- ACTIVE DAYS PICKER -->
+      <div class="glass-card" style="margin-bottom:18px;">
+        <div style="font-size:12px;color:var(--text-muted);letter-spacing:0.5px;margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+          <i data-lucide="calendar-days" width="13" height="13"></i>
+          ACTIVE DAYS
+        </div>
+        <div class="day-picker" id="day-picker-edit">
+          <div class="day-pick-item active" onclick="toggleDay(this)"><span>M</span></div>
+          <div class="day-pick-item active" onclick="toggleDay(this)"><span>T</span></div>
+          <div class="day-pick-item active" onclick="toggleDay(this)"><span>W</span></div>
+          <div class="day-pick-item active" onclick="toggleDay(this)"><span>Th</span></div>
+          <div class="day-pick-item active" onclick="toggleDay(this)"><span>F</span></div>
+          <div class="day-pick-item"        onclick="toggleDay(this)"><span>Sa</span></div>
+          <div class="day-pick-item"        onclick="toggleDay(this)"><span>Su</span></div>
+        </div>
+        <div class="day-picker-hint" id="day-hint">Mon · Tue · Wed · Thu · Fri</div>
+      </div>
+
+      <!-- PER-DAY WAKE TIMES -->
+      <div class="glass-card" id="day-times-card" style="margin-bottom:18px;">
+        <div style="font-size:12px;color:var(--text-muted);letter-spacing:0.5px;margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+          <i data-lucide="clock" width="13" height="13"></i>
+          WAKE TIME PER DAY
+        </div>
+        <div id="day-times-list"></div>
+      </div>
+
+      <!-- SLIDERS CARD -->
+      <div class="glass-card" style="margin-bottom:18px;">
+
+        <!-- Light Intensity -->
+        <div class="slider-section">
+          <div class="slider-label">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="sun" width="17" height="17" style="color:var(--yellow)"></i>
+              <span class="label-text">Light Intensity</span>
+            </div>
+            <span class="label-value" id="light-val">75%</span>
+          </div>
+          <div class="slider-track-wrapper">
+            <div class="slider-fill" id="light-fill" style="width:75%"></div>
+            <input type="range" min="0" max="100" value="75" id="light-slider"
+              oninput="updateSlider('light', this.value)">
+          </div>
+        </div>
+
+        <div style="height:1px;background:rgba(255,255,255,0.06);margin:16px 0;"></div>
+
+        <!-- Sound Volume -->
+        <div class="slider-section">
+          <div class="slider-label">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="volume-2" width="17" height="17" style="color:var(--yellow)"></i>
+              <span class="label-text">Sound Volume</span>
+            </div>
+            <span class="label-value" id="vol-val">60%</span>
+          </div>
+          <div class="slider-track-wrapper">
+            <div class="slider-fill" id="vol-fill" style="width:60%"></div>
+            <input type="range" min="0" max="100" value="60" id="vol-slider"
+              oninput="updateSlider('vol', this.value)">
+          </div>
+        </div>
+
+        <div style="height:1px;background:rgba(255,255,255,0.06);margin:16px 0;"></div>
+
+        <!-- Transition Duration -->
+        <div class="slider-section">
+          <div class="slider-label">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="timer" width="17" height="17" style="color:var(--yellow)"></i>
+              <span class="label-text">Transition Duration</span>
+            </div>
+            <span class="label-value" id="dur-val">20 min</span>
+          </div>
+          <div class="slider-track-wrapper">
+            <div class="slider-fill" id="dur-fill" style="width:66.7%"></div>
+            <input type="range" min="5" max="30" value="20" id="dur-slider"
+              oninput="updateSlider('dur', this.value)">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SOUND PREVIEW -->
+      <div class="sound-preview">
+        <h3><i data-lucide="music" width="14" height="14" style="vertical-align:-1px;margin-right:6px;"></i>Sound Selection <span style="font-size:11px;font-weight:400;color:var(--text-muted);margin-left:4px">(tap to toggle)</span></h3>
+
+        <div class="sound-item" id="sound-natura" onclick="toggleSound('natura')">
+          <div class="sound-play-btn"><i data-lucide="play" width="13" height="13"></i></div>
+          <div class="sound-info">
+            <div class="sound-name">Nature</div>
+            <div class="sound-type">Birds · Breeze · River</div>
+          </div>
+          <div class="waveform">
+            <div class="wave-bar" style="height:8px"></div>
+            <div class="wave-bar" style="height:16px"></div>
+            <div class="wave-bar" style="height:10px"></div>
+            <div class="wave-bar" style="height:18px"></div>
+            <div class="wave-bar" style="height:12px"></div>
+          </div>
+        </div>
+
+        <div class="sound-item" id="sound-rain" onclick="toggleSound('rain')">
+          <div class="sound-play-btn"><i data-lucide="play" width="13" height="13"></i></div>
+          <div class="sound-info">
+            <div class="sound-name">Soft Rain</div>
+            <div class="sound-type">Ambient · Relaxing</div>
+          </div>
+          <div class="waveform">
+            <div class="wave-bar" style="height:6px;background:rgba(255,255,255,0.2)"></div>
+            <div class="wave-bar" style="height:12px;background:rgba(255,255,255,0.2)"></div>
+            <div class="wave-bar" style="height:8px;background:rgba(255,255,255,0.2)"></div>
+            <div class="wave-bar" style="height:14px;background:rgba(255,255,255,0.2)"></div>
+            <div class="wave-bar" style="height:9px;background:rgba(255,255,255,0.2)"></div>
+          </div>
+        </div>
+
+        <div class="sound-item" id="sound-energy" onclick="toggleSound('energy')">
+          <div class="sound-play-btn"><i data-lucide="play" width="13" height="13"></i></div>
+          <div class="sound-info">
+            <div class="sound-name">Morning Energy</div>
+            <div class="sound-type">Soft beats · Uplifting</div>
+          </div>
+          <div class="waveform">
+            <div class="wave-bar" style="height:14px;background:rgba(255,255,255,0.2)"></div>
+            <div class="wave-bar" style="height:18px;background:rgba(255,255,255,0.2)"></div>
+            <div class="wave-bar" style="height:10px;background:rgba(255,255,255,0.2)"></div>
+            <div class="wave-bar" style="height:20px;background:rgba(255,255,255,0.2)"></div>
+            <div class="wave-bar" style="height:15px;background:rgba(255,255,255,0.2)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALARM SONG PICKER -->
+      <div class="glass-card" id="alarm-song-card" style="margin-bottom:18px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div style="font-size:14px;font-weight:600;color:var(--text-primary);display:flex;align-items:center;gap:8px;">
+            <i data-lucide="alarm-clock" width="16" height="16" style="color:var(--orange)"></i>
+            Alarm Song
+          </div>
+          <span id="alarm-song-name" style="font-size:11px;color:var(--yellow);font-weight:600;background:rgba(255,183,0,0.1);padding:3px 10px;border-radius:20px;border:1px solid rgba(255,183,0,0.2);"></span>
+        </div>
+        <div id="alarm-song-list"></div>
+      </div>
+
+      <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+    </div>
+  </div><!-- /edit -->
+
+
+  <!-- ============================
+       ANALYTICS SCREEN
+  ============================= -->
+  <div class="screen" id="screen-analytics">
+    <div class="page-header">
+      <h1>Analytics</h1>
+      <p>Your circadian rhythm this week</p>
+    </div>
+    <div class="scroll-content">
+
+      <!-- SUMMARY METRICS -->
+      <div class="analytics-summary">
+        <div class="analytics-metric">
+          <div class="metric-value">87%</div>
+          <div class="metric-label">Wake<br>consistency</div>
+          <div class="metric-trend up">↑ +5%</div>
+        </div>
+        <div class="analytics-metric">
+          <div class="metric-value">20m</div>
+          <div class="metric-label">Avg<br>duration</div>
+          <div class="metric-trend stable">→ stable</div>
+        </div>
+        <div class="analytics-metric">
+          <div class="metric-value">4s</div>
+          <div class="metric-label">Response<br>time</div>
+          <div class="metric-trend up">↑ optimal</div>
+        </div>
+      </div>
+
+      <!-- WEEK BAR CHART -->
+      <div class="chart-card">
+        <h3>Transition Quality</h3>
+        <p>This week · avg 8.4/10</p>
+        <div class="week-chart">
+          <div class="week-bar-wrap">
+            <div class="week-bar" style="height:80px;"><div class="week-bar-fill" style="height:60%"></div></div>
+            <div class="week-day">M</div>
+          </div>
+          <div class="week-bar-wrap">
+            <div class="week-bar" style="height:80px;"><div class="week-bar-fill" style="height:80%"></div></div>
+            <div class="week-day">T</div>
+          </div>
+          <div class="week-bar-wrap">
+            <div class="week-bar" style="height:80px;"><div class="week-bar-fill" style="height:55%"></div></div>
+            <div class="week-day">W</div>
+          </div>
+          <div class="week-bar-wrap">
+            <div class="week-bar" style="height:80px;"><div class="week-bar-fill" style="height:90%"></div></div>
+            <div class="week-day">Th</div>
+          </div>
+          <div class="week-bar-wrap">
+            <div class="week-bar" style="height:80px;"><div class="week-bar-fill" style="height:75%"></div></div>
+            <div class="week-day">F</div>
+          </div>
+          <div class="week-bar-wrap">
+            <div class="week-bar" style="height:80px;"><div class="week-bar-fill" style="height:85%"></div></div>
+            <div class="week-day">Sa</div>
+          </div>
+          <div class="week-bar-wrap today">
+            <div class="week-bar today" style="height:80px;"><div class="week-bar-fill" style="height:95%"></div></div>
+            <div class="week-day">Su</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DONUT CHART -->
+      <div class="chart-card">
+        <h3>Profile Distribution</h3>
+        <p>Monthly usage</p>
+        <div class="donut-wrap">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="14"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="url(#d1)" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="239" stroke-dashoffset="60" transform="rotate(-90 50 50)"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="url(#d2)" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="239" stroke-dashoffset="180" transform="rotate(-90 50 50)" opacity="0.7"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(84,49,165,0.8)" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="239" stroke-dashoffset="219" transform="rotate(30 50 50)" opacity="0.5"/>
+            <text x="50" y="47" text-anchor="middle" fill="white" font-size="13" font-weight="700" font-family="Inter">14</text>
+            <text x="50" y="59" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="8" font-family="Inter">days</text>
+            <defs>
+              <linearGradient id="d1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FF6801"/>
+                <stop offset="100%" stop-color="#FFB700"/>
+              </linearGradient>
+              <linearGradient id="d2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8B6FD4"/>
+                <stop offset="100%" stop-color="#5431A5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background:linear-gradient(135deg,#FF6801,#FFB700)"></div>
+              <div class="legend-info">
+                <div class="legend-label">Class</div>
+                <div class="legend-val">14 days</div>
+              </div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:linear-gradient(135deg,#8B6FD4,#5431A5)"></div>
+              <div class="legend-info">
+                <div class="legend-label">Day Off</div>
+                <div class="legend-val">9 days</div>
+              </div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:rgba(255,255,255,0.3)"></div>
+              <div class="legend-info">
+                <div class="legend-label">Gym</div>
+                <div class="legend-val">5 days</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STREAK -->
+      <div class="glass-card" style="display:flex;align-items:center;gap:16px;">
+        <div style="font-size:36px">🔥</div>
+        <div>
+          <div style="font-size:22px;font-weight:700;color:var(--text-primary)">11 days</div>
+          <div style="font-size:13px;color:var(--text-secondary)">Consistency streak</div>
+        </div>
+        <div style="margin-left:auto;text-align:right;">
+          <div style="font-size:12px;color:var(--yellow);font-weight:600">Record!</div>
+          <div style="font-size:11px;color:var(--text-muted)">previous: 8</div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /analytics -->
+
+
+  <!-- ============================
+       SETTINGS SCREEN
+  ============================= -->
+  <div class="screen" id="screen-settings">
+    <div class="page-header">
+      <h1>Settings</h1>
+      <p>Device & app configuration</p>
+    </div>
+    <div class="scroll-content">
+
+      <!-- DEVICE CARD -->
+      <div class="device-card">
+        <div class="device-icon" style="background:linear-gradient(135deg,rgba(255,183,0,0.2),rgba(255,104,1,0.15));border:1px solid rgba(255,183,0,0.3);display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="alarm-clock" width="26" height="26" style="color:var(--yellow)"></i>
+        </div>
+        <div class="device-info">
+          <div class="device-name">STC Alarm</div>
+          <div class="device-model">Model A1 · Firmware 2.4.1</div>
+          <div class="device-status">
+            <span style="width:6px;height:6px;border-radius:50%;background:#4ADE80;box-shadow:0 0 6px #4ADE80;flex-shrink:0;display:inline-block;"></span>
+            Connected
+          </div>
+        </div>
+      </div>
+
+      <!-- DEVICE SETTINGS -->
+      <div class="settings-section">
+        <div class="settings-section-title">Device</div>
+
+        <div class="settings-item">
+          <div class="settings-icon" style="background:rgba(59,130,246,0.15)">
+            <i data-lucide="bluetooth" width="18" height="18" style="color:#60A5FA"></i>
+          </div>
+          <div class="settings-item-info">
+            <div class="settings-label">Bluetooth</div>
+            <div class="settings-desc">Music & profile transfer</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-icon" style="background:rgba(255,183,0,0.15)">
+            <i data-lucide="siren" width="18" height="18" style="color:var(--yellow)"></i>
+          </div>
+          <div class="settings-item-info">
+            <div class="settings-label">Emergency Mode</div>
+            <div class="settings-desc">Max alarm if no response detected</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-icon" style="background:rgba(255,183,0,0.1)">
+            <i data-lucide="clock" width="18" height="18" style="color:var(--yellow)"></i>
+          </div>
+          <div class="settings-item-info">
+            <div class="settings-label">Show Clock on Device</div>
+            <div class="settings-desc">Display the time on the alarm screen</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="toggle-device-clock" checked onchange="deviceSettings.showClock=this.checked">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-icon" style="background:rgba(84,49,165,0.3)">
+            <i data-lucide="moon" width="18" height="18" style="color:var(--purple-light)"></i>
+          </div>
+          <div class="settings-item-info">
+            <div class="settings-label">Dark Mode</div>
+            <div class="settings-desc">Always on for night use</div>
+          </div>
+          <div class="settings-item-right" style="font-size:11px;color:var(--yellow);font-weight:600;">Always</div>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-icon" style="background:rgba(74,222,128,0.12)">
+            <i data-lucide="arrow-up-circle" width="18" height="18" style="color:#4ADE80"></i>
+          </div>
+          <div class="settings-item-info">
+            <div class="settings-label">Update Firmware</div>
+            <div class="settings-desc">Version 2.5.0 available</div>
+          </div>
+          <div class="settings-item-right"><i data-lucide="chevron-right" width="16" height="16"></i></div>
+        </div>
+      </div>
+
+      <!-- APP SETTINGS -->
+      <div class="settings-section">
+        <div class="settings-section-title">Application</div>
+
+        <div class="settings-item">
+          <div class="settings-icon" style="background:rgba(255,104,1,0.15)">
+            <i data-lucide="bell" width="18" height="18" style="color:var(--orange)"></i>
+          </div>
+          <div class="settings-item-info">
+            <div class="settings-label">Notifications</div>
+            <div class="settings-desc">Reminders & system alerts</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-icon" style="background:rgba(139,111,212,0.2)">
+            <i data-lucide="shield" width="18" height="18" style="color:var(--purple-light)"></i>
+          </div>
+          <div class="settings-item-info">
+            <div class="settings-label">Privacy</div>
+            <div class="settings-desc">All data processed offline</div>
+          </div>
+          <div class="settings-item-right"><i data-lucide="chevron-right" width="16" height="16"></i></div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div class="settings-section">
+        <div class="settings-section-title">About</div>
+        <div class="about-logo">
+          <div class="brand-name">STC</div>
+          <div class="brand-tagline">Circadian Transition System</div>
+          <div class="brand-version">v1.0.0 · Build 2026.02</div>
+        </div>
+        <div class="settings-item" style="margin-top:8px;">
+          <div class="settings-icon" style="background:rgba(255,255,255,0.05)">
+            <i data-lucide="file-text" width="18" height="18" style="color:var(--text-muted)"></i>
+          </div>
+          <div class="settings-item-info">
+            <div class="settings-label">Terms & Privacy</div>
+          </div>
+          <div class="settings-item-right"><i data-lucide="chevron-right" width="16" height="16"></i></div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /settings -->
+
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="goToScreen('home')">
+      <i data-lucide="home" width="22" height="22"></i>
+      <span>Home</span>
+    </div>
+    <div class="nav-item" id="nav-profiles" onclick="goToScreen('profiles')">
+      <i data-lucide="users" width="22" height="22"></i>
+      <span>Profiles</span>
+    </div>
+    <div class="nav-item" id="nav-analytics" onclick="goToScreen('analytics')">
+      <i data-lucide="bar-chart-2" width="22" height="22"></i>
+      <span>Analytics</span>
+    </div>
+    <div class="nav-item" id="nav-settings" onclick="goToScreen('settings')">
+      <i data-lucide="settings" width="22" height="22"></i>
+      <span>Settings</span>
+    </div>
+  </nav>
+
+</div><!-- /phone -->
+
+<script src="app.js"></script>
+</body>
+</html>
